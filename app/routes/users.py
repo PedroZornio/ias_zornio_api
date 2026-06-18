@@ -9,7 +9,7 @@ users_bp = Blueprint('users', __name__)
 def health():
     return jsonify({
         "environment": os.environ.get("ENVIRONMENT", "local"),
-        "version": os.environ.get("VERSION", "1.0.1"),
+        "version": os.environ.get("VERSION", "1.0.2"),
         "status": "ok"
     })
 
