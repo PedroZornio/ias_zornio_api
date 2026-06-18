@@ -1,3 +1,4 @@
+import os
 from flask import Blueprint, jsonify, request
 from app.db import get_connection
 
@@ -6,7 +7,10 @@ users_bp = Blueprint('users', __name__)
 
 @users_bp.route('/health')
 def health():
-    return jsonify({"status": "ok"})
+    return jsonify({
+        "environment": os.environ.get("ENVIRONMENT", "local"),
+        "status": "ok"
+    })
 
 
 @users_bp.route('/users')
