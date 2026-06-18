@@ -20,6 +20,7 @@ def test_health(client):
     data = response.get_json()
     assert data['status'] == 'ok'
     assert 'environment' in data
+    assert 'version' in data
 
 
 def test_get_users_returns_list(client):
